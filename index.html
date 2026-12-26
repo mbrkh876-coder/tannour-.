@@ -1,0 +1,80 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}</style>
+<title>توب ناجي ماركت</title>
+<meta name="claude:search" content="نموذج أولي لصفحة طلبات سوبر ماركت بالعربي. قسم للأسماك المجمدة وقسم للسكاكر، الزبون يضيف الأصناف للسلة ويرسل الطلب برسالة واتساب واحدة.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap">
+<style>
+/* design system: colors, radius, spacing, type scale. layout: logo, tabs, 2-col grid, one order bar */
+:root{--bg:#fbf8f0;--fg:#241d0f;--mut:#665b45;--card:#fff;--line:#e8dfc6;--gold:#f2b60f;--ink:#1d1708;--wa:#11663a;--r:14px;--s:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15120b;--fg:#f4eedd;--mut:#bfb399;--card:#221d12;--line:#3d3420;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15120b;--fg:#f4eedd;--mut:#bfb399;--card:#221d12;--line:#3d3420;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:500 1rem/1.6 Cairo,Tahoma,sans-serif}
+.wrap{max-width:560px;margin:auto;padding-block:0 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.note{font-size:.75rem;text-align:center;color:var(--mut);padding:6px}
+.logo{display:block;width:100%;height:auto;margin:auto;border-radius:var(--r);transition:width .2s}
+header.small .logo{width:50%}header.small nav{padding-block:6px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg)}
+nav .fb{flex:none;width:48px;height:48px;display:grid;place-items:center}
+nav .fb img{width:44px;height:44px;object-fit:contain;border-radius:12px}
+.strip{overflow:hidden;direction:ltr;margin-top:12px}.track{display:flex;width:max-content;animation:walk 14s linear infinite}
+.track img{width:96px;height:96px;object-fit:cover;border-radius:50%;margin-right:12px;border:3px solid var(--gold)}
+@keyframes walk{to{transform:translateX(-50%)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+nav{display:flex;gap:8px;padding-block:var(--s)}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,a{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,background-color .12s}
+button:active,a:active{transform:scale(.96)}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav button{flex:1;display:flex;justify-content:center;align-items:center;gap:8px;min-height:48px;border-radius:99px;border:2px solid var(--gold);background:none;color:var(--fg);font-weight:700}
+nav button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+h1{font-size:1.35rem;margin:12px 0 var(--s)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s)}
+article{overflow:hidden;display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+article figure{margin:0;overflow:hidden}article img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+article>div{flex:1;display:flex;flex-direction:column;padding:10px}
+h2{margin:0;font-size:1rem}article p{flex:1;margin:2px 0 10px;font-size:.85rem;color:var(--mut)}
+.q{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.q button,.add{min-height:44px;border:0;border-radius:10px;background:var(--gold);color:var(--ink);font-weight:700}
+.q button{width:44px;font-size:1.3rem}.add{width:100%}
+footer{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:24px}
+footer a{color:var(--fg);display:flex;align-items:center;gap:6px;min-height:44px}
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.send{display:flex;justify-content:center;align-items:center;gap:10px;max-width:528px;margin:auto;min-height:52px;border-radius:var(--r);background:var(--wa);color:#fff;text-decoration:none;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<div class="wrap" dir="rtl" lang="ar">
+<div class="note">نموذج أولي للعرض على صاحب المحل</div>
+<header>
+<img class="logo" src="img/logo.jpg" width="600" height="173" alt="توب ناجي ماركت، كافة المواد الغذائية">
+<nav aria-label="الأقسام">
+<button type="button" data-k="all">الكل</button>
+<button type="button" data-k="fish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 10-6 14 0-4 6-11 5-14 0zM17 12l4-4v8z"/><path d="M7 11h.01"/></svg>الأسماك</button>
+<button type="button" data-k="sweets"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M8 9L3 7v10l5-2M16 9l5-2v10l-5-2"/></svg>السكاكر</button>
+<a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/share/1Fe9QUeLrA/" aria-label="صفحتنا على فيسبوك"><img src="img/fb.png" alt=""></a>
+</nav>
+</header>
+<div class="strip" aria-hidden="true"><div class="track"></div></div>
+<main></main>
+<footer><a target="_blank" rel="noopener" href="https://www.facebook.com/share/1Fe9QUeLrA/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>صفحتنا على فيسبوك</a><a target="_blank" rel="noopener" href="https://wa.me/963983829636"><span dir="ltr">+963 983 829 636</span></a></footer>
+</div>
+<div class="bar" dir="rtl"><a class="send" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1.5-4.500A8 8 0 1 1 21 12z"/></svg><span aria-live="polite"></span></a></div>
+<script>
+const data={fish:["الأسماك المجمدة",[["argentine","سمك أرجنتيني","مجمد، منظف بدون رأس",13,"للكيلو"],["fillet","سمك فيليه","شرائح مجمدة للطبخ",12,"للكيلو"]]],
+sweets:["السكاكر",[["pineapple","جيلي أناناس","طرية بشكل أناناس",1,""],["cola","جيلي كولا","طرية بشكل قنينة",1,""],["lips","جيلي شفايف","طرية حمراء",1,""]]]};
+const cart={},$=s=>document.querySelector(s);
+addEventListener('scroll',()=>{const h=$('header');if(scrollY>140)h.classList.add('small');else if(scrollY<20)h.classList.remove('small')},{passive:true});
+$('.track').innerHTML=['pineapple','argentine','cola','fillet','lips'].map(f=>`<img src="img/${f}.jpg" alt="">`).join('').repeat(2);let k='all';
+const ctl=n=>cart[n]?`<div class="q"><button type="button" data-n="${n}" data-d="1" aria-label="زد ${n}">+</button><b>${cart[n]}</b><button type="button" data-n="${n}" data-d="-1" aria-label="أنقص ${n}">−</button></div>`:`<button type="button" class="add" data-n="${n}" data-d="1" aria-label="أضف ${n}">أضف للطلب</button>`;
+function bar(){const l=Object.entries(cart).filter(x=>x[1]),c=l.reduce((t,x)=>t+x[1],0),price=Object.fromEntries([...data.fish[1],...data.sweets[1]].map(x=>[x[1],x[3]])),sum=l.reduce((t,[n,v])=>t+v*price[n],0);
+$('.send span').textContent=c?`أرسل الطلب (${sum}$) عالواتساب`:'راسلنا عالواتساب';
+$('.send').href='https://wa.me/963983829636'+(c?'?text='+encodeURIComponent('مرحباً، بدي اطلب:\n'+l.map(([n,v])=>`${v} × ${n}`).join('\n')+`\nالمجموع: ${sum}$\nالعنوان: `):'')}
+function show(){const [t,list]=k==='all'?['كل الأصناف',[...data.sweets[1],...data.fish[1]]]:data[k];
+$('main').innerHTML=`<h1>${t}</h1><div class="grid">`+list.map(([f,n,d,p,u])=>`<article><figure><img src="img/${f}.jpg" width="600" height="600" loading="lazy" alt="${n}"></figure><div><h2>${n}</h2><p>${d}<br><b>${p}$ ${u}</b></p><span>${ctl(n)}</span></div></article>`).join('')+'</div>';
+document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));bar()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.k){k=b.dataset.k;show();return}
+const {n,d}=b.dataset;cart[n]=Math.max(0,(cart[n]||0)+ +d);const box=b.closest('article span');box.innerHTML=ctl(n);box.querySelector('button').focus();bar()});
+show();
+</script>
